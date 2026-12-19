@@ -11,7 +11,8 @@ This folder contains an object-oriented implementation of Tic-Tac-Toe, applying 
 ├── game_board.py        # Board
 ├── player.py            # Players (abstract + concrete)
 ├── symbol.py            # Symbols (X, O)
-└── game_messages.py     # Game messages
+├── game_messages.py     # Game messages
+└── test_player.py       # Tests of the machine players
 ```
 
 ## Architecture
@@ -57,13 +58,15 @@ Responsibilities:
 - Show results
 
 ### 🔤 [symbol.py](symbol.py)
-**Symbol Enum** - Game symbols
+**Symbol Enum** - The two marks on the board
 
 ```python
 class Symbol(Enum):
-    HUMAN = 'O'
-    AI = 'X'
+    X = 'X'
+    O = 'O'
 ```
+
+A symbol says which mark is on a cell, not who placed it: `TicTacToeGame` decides that the human plays `O` and the machine `X`. `symbol.opponent` gives the other mark, which the minimax player places when it simulates its opponent's moves, so it plays correctly with either symbol.
 
 ### 💬 [game_messages.py](game_messages.py)
 **GameMessages Class** - Centralizes messages
@@ -79,7 +82,7 @@ Benefits:
 Each class has well-defined responsibilities:
 ```python
 board = GameBoard()  # Manages the board
-player = MinimaxMachinePlayer(Symbol.AI)  # Plays
+player = MinimaxMachinePlayer(Symbol.X)  # Plays
 ```
 
 ### 2. **Abstraction**
@@ -102,8 +105,8 @@ class MinimaxMachinePlayer(MachinePlayer):
 ### 4. **Polymorphism**
 Same method, different behaviors:
 ```python
-players[Symbol.HUMAN].make_move(board)  # User input
-players[Symbol.AI].make_move(board)     # AI algorithm
+players[Symbol.O].make_move(board)  # Human: user input
+players[Symbol.X].make_move(board)  # Machine: AI algorithm
 ```
 
 ## Design Patterns
@@ -126,6 +129,12 @@ python3 main.py
 1. Choose difficulty: Random (1) or Minimax (2)
 2. Choose who starts: Human (1) or AI (2)
 3. Play!
+
+**Tests** (they need pytest: `pip install pytest`):
+
+```bash
+python3 -m pytest
+```
 
 ## Comparison with Previous Versions
 

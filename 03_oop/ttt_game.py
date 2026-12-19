@@ -12,6 +12,10 @@ class TicTacToeGame:
     
     FIRST_PLAYER_HUMAN = '1'
     FIRST_PLAYER_AI = '2'
+
+    # The symbol is only the mark on the board; which player uses which one is decided here
+    HUMAN_SYMBOL = Symbol.O
+    MACHINE_SYMBOL = Symbol.X
                 
     def __init__(self):
         self.board = GameBoard()
@@ -32,9 +36,9 @@ class TicTacToeGame:
             try:
                 first_player = input(GameMessages.FIRST_PLAYER_PROMPT)
                 if first_player == self.FIRST_PLAYER_HUMAN:
-                    return Symbol.HUMAN
+                    return self.HUMAN_SYMBOL
                 else: # default to AI
-                    return Symbol.AI
+                    return self.MACHINE_SYMBOL
             except ValueError:
                 print(GameMessages.INVALID_INPUT)
 
@@ -46,8 +50,8 @@ class TicTacToeGame:
         current_symbol = self.prompt_select_first_player()
         
         players = { # Configure players dictionary
-            Symbol.HUMAN: HumanPlayer(Symbol.HUMAN),
-            Symbol.AI: machine_player(Symbol.AI)
+            self.HUMAN_SYMBOL: HumanPlayer(self.HUMAN_SYMBOL),
+            self.MACHINE_SYMBOL: machine_player(self.MACHINE_SYMBOL)
         }
         
         print(self.board)
@@ -60,7 +64,7 @@ class TicTacToeGame:
             # Check for win or draw
             winner = self.board.check_winner()
             if winner:
-                if winner == Symbol.AI:
+                if winner == self.MACHINE_SYMBOL:
                     print(GameMessages.MACHINE_WIN)
                 else:
                     print(GameMessages.HUMAN_WIN)
@@ -71,4 +75,4 @@ class TicTacToeGame:
                 break
 
             # Switch turns
-            current_symbol = Symbol.AI if current_symbol == Symbol.HUMAN else Symbol.HUMAN
+            current_symbol = current_symbol.opponent

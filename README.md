@@ -132,7 +132,7 @@ python3 03_oop/main.py  # Option 2
 python3 --version  # any current Python 3 (tested with 3.11 and 3.14)
 ```
 
-No external dependencies are needed.
+No external dependencies are needed to play. The tests in `03_oop` use pytest (`pip install pytest`).
 
 ## 📈 Complexity Progression
 

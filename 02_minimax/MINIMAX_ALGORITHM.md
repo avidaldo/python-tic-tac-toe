@@ -266,9 +266,9 @@ def minimax(board, is_maximizing) -> tuple:
 - Directly usable: `_, best_move = minimax(board, True)`
 - Slightly more complex to understand
 
-### Implementation 3: [ttt_v21_oop/player.py](ttt_v21_oop/player.py)
+### Implementation 3: [03_oop/player.py](../03_oop/player.py)
 
-**Lines 65-101**: Object-oriented implementation in `MinimaxMachinePlayer` class.
+**Lines 64-100**: Object-oriented implementation in `MinimaxMachinePlayer` class.
 
 ```python
 class MinimaxMachinePlayer(MachinePlayer):
@@ -286,7 +286,7 @@ class MinimaxMachinePlayer(MachinePlayer):
 
         for cell in board.get_free_cells():
             original_value = board[cell]
-            board[cell] = self.symbol if is_maximizing else Symbol.HUMAN
+            board[cell] = self.symbol if is_maximizing else self.symbol.opponent
             _, score = self.minimax(board, not is_maximizing)
             board[cell] = original_value
 

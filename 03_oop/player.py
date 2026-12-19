@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 from game_messages import GameMessages
 import random
-from symbol import Symbol
 
 class Player(ABC):
     """Abstract base class for players"""
@@ -85,7 +84,7 @@ class MinimaxMachinePlayer(MachinePlayer):
         
         for cell in board.get_free_cells():
             original_value = board[cell]  # Store the original value
-            board[cell] = self.symbol if is_maximizing else Symbol.HUMAN
+            board[cell] = self.symbol if is_maximizing else self.symbol.opponent
             _, score = self.minimax(board, not is_maximizing)
             board[cell] = original_value  # Restore the original value
             
