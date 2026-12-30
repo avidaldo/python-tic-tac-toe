@@ -22,7 +22,7 @@ Clear and didactic implementation with separated concerns:
 - Each function has a single responsibility
 - **Best for**: Understanding the algorithm
 
-**Trade-off**: Evaluates the game tree twice (less efficient)
+**Trade-off**: `minimax_move()` repeats the loop that `minimax()` already has
 
 **Run:**
 ```bash
@@ -30,14 +30,12 @@ python3 ttt_v13a_minimax.py
 ```
 
 ### 🤖 [ttt_v13b_minimax.py](ttt_v13b_minimax.py)
-**Optimized Version - Production Ready**
+**Compact Version**
 
-More efficient implementation with integrated approach:
+The same algorithm, with the choice of the move inside `minimax()`:
 - `minimax()` returns **both score and best move** (tuple)
-- Evaluates the game tree only once
 - More concise `minimax_move()` implementation
-- Follows production best practices
-- **Best for**: Real applications and performance
+- **Best for**: Getting the move together with its score
 
 **Trade-off**: Slightly more complex to understand at first
 
@@ -48,19 +46,20 @@ python3 ttt_v13b_minimax.py
 
 ### 📊 Comparison
 
-| Aspect | v13a (Educational) | v13b (Optimized) |
+| Aspect | v13a (Educational) | v13b (Compact) |
 |--------|-------------------|------------------|
 | **Clarity** | ⭐⭐⭐⭐⭐ Easier to learn | ⭐⭐⭐⭐ More complex |
-| **Efficiency** | ⭐⭐⭐ Evaluates twice | ⭐⭐⭐⭐⭐ Evaluates once |
+| **Calls to `minimax()` for the first move** | 549,945 | 549,946 |
 | **Code Length** | Longer, more verbose | Shorter, more concise |
-| **Best For** | Learning & Teaching | Production & Performance |
+| **Best For** | Learning & Teaching | Getting the move with its score |
 | **Correctness** | ✅ Fully correct | ✅ Fully correct |
 
 **Both play identically** - they produce the exact same moves and are unbeatable.
 
 ### 🔍 Technical Explanation
 
-**Why v13a evaluates twice:**
+Both explore the same tree, once, and take the same time. They differ in where the best move is chosen:
+
 ```python
 # v13a approach:
 def minimax(board, is_maximizing):
@@ -70,11 +69,10 @@ def minimax(board, is_maximizing):
 def minimax_move(board):
     # Must iterate and call minimax() for each possible move
     for move in possible_moves:
-        score = minimax(board, False)  # Evaluates full tree
+        score = minimax(board, False)
         # Compare scores to find best
 ```
 
-**Why v13b is more efficient:**
 ```python
 # v13b approach:
 def minimax(board, is_maximizing):
@@ -83,15 +81,9 @@ def minimax(board, is_maximizing):
 
 def minimax_move(board):
     # Simply extracts the move from minimax result
-    _, best_move = minimax(board, True)  # Evaluates tree once
+    _, best_move = minimax(board, True)
     return best_move
 ```
-
-**Performance Impact:**
-- For tic-tac-toe: Negligible (game tree is small)
-- For larger games (Chess, Go): v13b would be significantly faster
-- v13a: ~10,000 node evaluations per move
-- v13b: ~5,000 node evaluations per move
 
 ## What is Minimax?
 

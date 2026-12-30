@@ -86,7 +86,7 @@ def check_winner(board):
 
 
 def random_move(board):
-    return board[choice(list_of_free_cells(board))]
+    return choice(list_of_free_cells(board))
 
 
 def machine_move(board, level="minimax"):

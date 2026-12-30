@@ -21,26 +21,14 @@ class TicTacToeGame:
         self.board = GameBoard()
         
     def prompt_select_difficulty(self):
-        while True:
-            try:
-                difficulty = input(GameMessages.DIFFICULTY_PROMPT)
-                if difficulty == self.RANDOM:
-                    return RandomMachinePlayer
-                else: # default to Minimax
-                    return MinimaxMachinePlayer
-            except ValueError:
-                print(GameMessages.INVALID_INPUT)
+        if input(GameMessages.DIFFICULTY_PROMPT) == self.RANDOM:
+            return RandomMachinePlayer
+        return MinimaxMachinePlayer  # the default: any other answer
 
     def prompt_select_first_player(self):
-        while True:
-            try:
-                first_player = input(GameMessages.FIRST_PLAYER_PROMPT)
-                if first_player == self.FIRST_PLAYER_HUMAN:
-                    return self.HUMAN_SYMBOL
-                else: # default to AI
-                    return self.MACHINE_SYMBOL
-            except ValueError:
-                print(GameMessages.INVALID_INPUT)
+        if input(GameMessages.FIRST_PLAYER_PROMPT) == self.FIRST_PLAYER_HUMAN:
+            return self.HUMAN_SYMBOL
+        return self.MACHINE_SYMBOL  # the default: any other answer
 
     def play(self):
         """

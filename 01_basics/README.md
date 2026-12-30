@@ -37,9 +37,9 @@ python3 ttt_v11_list_of_lists.py
 Implementation using a dictionary to represent the board:
 ```python
 board = {
-    1: ' ', 2: ' ', 3: ' ',
-    4: ' ', 5: ' ', 6: ' ',
-    7: ' ', 8: ' ', 9: ' '
+    1: None, 2: None, 3: None,
+    4: None, 5: None, 6: None,
+    7: None, 8: None, 9: None
 }
 ```
 
@@ -47,7 +47,6 @@ board = {
 - Dictionaries in Python
 - Numeric keys
 - Direct position access
-- Dictionary iteration
 
 **Explanatory video:** [Tres en raya en Python desde menos uno](https://www.youtube.com/watch?v=ek0L_xk3YBk)
 

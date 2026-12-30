@@ -22,7 +22,7 @@ This folder contains an object-oriented implementation of Tic-Tac-Toe, applying 
 
 Responsibilities:
 - Maintain board state
-- Validate moves
+- Say which cells are free
 - Detect winner
 - Print the board
 
@@ -79,10 +79,11 @@ Benefits:
 ## Applied OOP Principles
 
 ### 1. **Encapsulation**
-Each class has well-defined responsibilities:
+The board keeps its cells in `_board`, and the other classes use them only through its methods:
 ```python
-board = GameBoard()  # Manages the board
-player = MinimaxMachinePlayer(Symbol.X)  # Plays
+board[5] = Symbol.X
+board.get_free_cells()
+board.check_winner()
 ```
 
 ### 2. **Abstraction**
@@ -143,7 +144,7 @@ python3 -m pytest
 | Structure | Loose functions | Organized classes |
 | Scalability | Hard to add features | Easy extension |
 | Maintenance | Coupled code | Low coupling |
-| Testability | Difficult | Easy (mocks, etc.) |
+| Testability | Easy for the functions, difficult for the game loop | Easy: each class on its own |
 | Readability | Less clear | Very clear |
 
 ## Advantages of this Architecture

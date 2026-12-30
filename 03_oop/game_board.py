@@ -1,3 +1,6 @@
+from symbol import Symbol
+
+
 class GameBoard:
     """
     Manages the state and rules of the Tic-Tac-Toe board.
@@ -11,7 +14,7 @@ class GameBoard:
             (1, 5, 9), (3, 5, 7)              # Diagonals
         ]
         
-    def __getitem__(self, cell) -> str:
+    def __getitem__(self, cell) -> Symbol | None:
         return self._board[cell]
     
     def __setitem__(self, cell, symbol):
@@ -34,7 +37,7 @@ class GameBoard:
         Determine if there's a winner and return the winning symbol.
         
         Returns:
-            str or None: Winning player's symbol, or None if no winner
+            Symbol or None: Winning player's symbol, or None if no winner
         """
         for combination in self._WINNING_COMBINATIONS:
             if all(self._board[cell] == self._board[combination[0]] != None 

@@ -86,7 +86,6 @@ Learn object-oriented programming with professional architecture:
 - Classes and objects
 - Inheritance and polymorphism
 - Design patterns (Strategy, Template Method)
-- SOLID principles
 - Clean and maintainable code
 
 **Run:**
@@ -162,12 +161,10 @@ No external dependencies are needed to play. The tests in `03_oop` use pytest (`
 - ✅ Abstraction and encapsulation
 - ✅ Polymorphism
 - ✅ Design patterns
-- ✅ SOLID principles
 
 ## 🔬 Suggested Experiments
 
 ### Basic
-- [ ] Add input validation
 - [ ] Implement larger boards (4x4)
 - [ ] Add colors to interface
 

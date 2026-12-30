@@ -12,10 +12,7 @@
 
 ## What is Minimax?
 
-**Minimax** is a decision-making algorithm used in game theory and artificial intelligence for choosing the optimal move in two-player, zero-sum games with perfect information. The name "minimax" comes from its strategy:
-
-- **Maximize** your own score
-- **Minimize** your opponent's score
+**Minimax** is a decision-making algorithm used in game theory and artificial intelligence for choosing the optimal move in two-player, zero-sum games with perfect information. The name comes from *minimizing the maximum* result that the opponent can get: in a zero-sum game, that is the same as maximizing the result you can guarantee for yourself.
 
 In games like Tic-Tac-Toe, Chess, or Checkers, minimax assumes both players play optimally. The algorithm explores all possible future game states and chooses the move that leads to the best guaranteed outcome.
 
@@ -23,7 +20,8 @@ In games like Tic-Tac-Toe, Chess, or Checkers, minimax assumes both players play
 
 - **Adversarial search**: Assumes an intelligent opponent
 - **Recursive**: Explores the game tree by calling itself
-- **Backtracking**: Evaluates positions by looking ahead to terminal states
+- **Lookahead**: Evaluates a position by following every continuation to the end of the game
+- **Backtracking**: Undoes each move before trying the next one
 - **Zero-sum**: One player's gain is the other's loss
 
 ---
@@ -41,9 +39,9 @@ Von Neumann's work on minimax extended beyond games to economics, military strat
 Minimax became one of the first algorithms implemented in early AI programs:
 
 - **1950**: Claude Shannon published "Programming a Computer for Playing Chess," describing how minimax could be applied to chess
-- **1951**: Dietrich Prinz wrote the first chess-playing program using minimax principles
+- **1951**: Dietrich Prinz wrote the first chess program that ran on a computer: it solved mate-in-two problems
 - **1956**: The Dartmouth Conference (birth of AI as a field) featured discussions on game-playing programs
-- **1959**: Arthur Samuel's checkers program used minimax with learning, eventually beating human champions
+- **1959**: Arthur Samuel's checkers program used minimax and learned from its games, up to the level of a good amateur
 
 ### Why Minimax Matters in AI History
 
@@ -57,7 +55,7 @@ Minimax became one of the first algorithms implemented in early AI programs:
 While modern game-playing AI (like AlphaGo and chess engines) uses more sophisticated techniques, minimax remains:
 
 - A pedagogical cornerstone for teaching AI and algorithms
-- The foundation for advanced techniques like **alpha-beta pruning**, **Monte Carlo Tree Search**
+- The foundation of **alpha-beta pruning**
 - Relevant in domains beyond games: cybersecurity, economics, and automated negotiation
 
 ---
@@ -138,8 +136,11 @@ Available moves for X: [6, 7, 8]
  7 | 8 | O
 ```
 
-- This is a terminal state: X wins!
-- Return score: **+1**
+- Not terminal: no line is complete, so O (minimizing) must move, to 7 or 8
+- **O moves to 7:** it blocks the diagonal 3-5-7, X fills cell 8, and the game is a draw: **0**
+- **O moves to 8:** X completes the diagonal at 7 and wins: **+1**
+- Minimizing player (O) chooses min(0, +1) = **0**
+- Return score for move 6: **0**
 
 ### Step 2: Explore Move to Cell 7
 
@@ -151,44 +152,21 @@ Available moves for X: [6, 7, 8]
  X | 8 | O
 ```
 
-- Not terminal, so O (minimizing) must move
-- O can move to 6 or 8
-
-**O moves to 6:**
-```
- X | O | X
------------
- O | X | O
------------
- X | 8 | O
-```
-- O wins! Score: **-1**
-
-**O moves to 8:**
-```
- X | O | X
------------
- O | X | 6
------------
- X | O | O
-```
-- O wins! Score: **-1**
-
-- Minimizing player (O) chooses min(-1, -1) = **-1**
-- Return score for move 7: **-1**
+- X completes the diagonal 3-5-7. This is a terminal state: X wins!
+- Return score: **+1**
 
 ### Step 3: Explore Move to Cell 8
 
-Following similar logic, this also leads to a loss or draw.
+Like cell 6: if O moves to 7 it blocks the diagonal and the game is a draw (0); if it moves to 6, X wins at 7 (+1). Return score: min(0, +1) = **0**
 
 ### Step 4: Decision
 
 Minimax compares all explored moves:
-- Cell 6: **+1** (WIN)
-- Cell 7: **-1** (LOSS)
-- Cell 8: **-1** (LOSS)
+- Cell 6: **0** (DRAW)
+- Cell 7: **+1** (WIN)
+- Cell 8: **0** (DRAW)
 
-**Maximizing player chooses move 6** because max(+1, -1, -1) = +1
+**Maximizing player chooses move 7** because max(0, +1, 0) = +1
 
 ---
 
@@ -198,7 +176,7 @@ This repository contains three minimax implementations. Let's analyze them:
 
 ### Implementation 1: [ttt_v13a_minimax.py](ttt_v13a_minimax.py)
 
-**Lines 20-43**: The `minimax()` function returns only the score.
+The `minimax()` function returns only the score.
 
 ```python
 def minimax(board, is_maximizing):
@@ -227,16 +205,16 @@ def minimax(board, is_maximizing):
         return best_score
 ```
 
-**Lines 47-59**: A separate `minimax_move()` function finds the best move.
+A separate `minimax_move()` function finds the best move.
 
 **Characteristics**:
 - Cleaner separation: evaluation vs. move selection
-- Requires re-exploration for move selection
+- The loop over the first moves is outside `minimax()`, in `minimax_move()`
 - Easier to understand for beginners
 
 ### Implementation 2: [ttt_v13b_minimax.py](ttt_v13b_minimax.py)
 
-**Lines 19-51**: The `minimax()` function returns *both* score and move as a tuple.
+The `minimax()` function returns *both* score and move as a tuple.
 
 ```python
 def minimax(board, is_maximizing) -> tuple:
@@ -262,13 +240,13 @@ def minimax(board, is_maximizing) -> tuple:
 ```
 
 **Characteristics**:
-- More efficient: finds best move in one pass
+- Explores the same tree as v13a, but the best move comes with its score
 - Directly usable: `_, best_move = minimax(board, True)`
 - Slightly more complex to understand
 
 ### Implementation 3: [03_oop/player.py](../03_oop/player.py)
 
-**Lines 64-100**: Object-oriented implementation in `MinimaxMachinePlayer` class.
+Object-oriented implementation in the `MinimaxMachinePlayer` class.
 
 ```python
 class MinimaxMachinePlayer(MachinePlayer):
@@ -314,9 +292,9 @@ class MinimaxMachinePlayer(MachinePlayer):
 ### Time Complexity
 
 For Tic-Tac-Toe:
-- **Worst case**: O(9!) = 362,880 states
-- **Average case**: Much less due to terminal states and symmetry
-- **First move**: Evaluates ~150,000 positions
+- **Games**: 255,168, fewer than the 9! = 362,880 orders in which nine cells can be filled, because many games end before
+- **First move**: about 550,000 calls to `minimax()` if the machine starts, about 60,000 if the human does
+- **Different positions**: only 5,478, so most calls evaluate one already seen (see *Transposition Tables*)
 
 For more complex games like Chess:
 - **Branching factor**: ~35 moves per position
@@ -363,10 +341,10 @@ Minimax represents a milestone in AI history: the idea that machines can reason 
 
 The three implementations in this repository showcase different approaches:
 - **v13a**: Pedagogical clarity
-- **v13b**: Efficiency through tuples
-- **v21_oop**: Production-ready architecture
+- **v13b**: The move and its score in one result
+- **03_oop**: Minimax as a method of a player
 
-Each demonstrates that even a simple algorithm can be expressed in multiple ways, each with trade-offs in clarity, efficiency, and maintainability.
+Each demonstrates that even a simple algorithm can be expressed in multiple ways, each with trade-offs in clarity and maintainability.
 
 ---
 
